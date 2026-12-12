@@ -20,10 +20,12 @@ ARG GOPROXY
 WORKDIR /build
 
 ADD go.mod go.sum ./
-# relaykit and tokenkit are local submodules referenced via replace; their
-# go.mod files must be present for go mod download to resolve the main module graph.
+# relaykit, tokenkit and pluginkit are local submodules referenced via replace;
+# their go.mod files must be present for go mod download to resolve the main
+# module graph.
 ADD relaykit/go.mod ./relaykit/go.mod
 ADD tokenkit/go.mod ./tokenkit/go.mod
+ADD pluginkit/go.mod ./pluginkit/go.mod
 RUN if [ -n "$GOPROXY" ]; then go env -w GOPROXY="$GOPROXY"; fi \
     && go mod download
 
